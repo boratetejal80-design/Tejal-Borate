@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #050505;
+  --bg-burgundy: #240710;
+  --accent-crimson: #B20D2D;
+  --accent-rosegold: #C58A8A;
+  --text-champagne: #E8D6C3;
+  --text-white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  color: #E8D6C3;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-luxury {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #240710;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B20D2D;
+}
+
+/* Editorial hairlines & lighting */
+.hairline-rosegold {
+  border-color: rgba(197, 138, 138, 0.18);
+}
+
+.hairline-crimson {
+  border-color: rgba(178, 13, 45, 0.32);
+}
+
+/* 3D Envelope & Card helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Photo editorial treatments for real uploaded couple photo variations */
+.photo-grade-cinema {
+  filter: contrast(1.06) saturate(0.95) brightness(0.96);
+}
+
+.photo-grade-noir {
+  filter: grayscale(1) contrast(1.16) brightness(0.94);
+}
+
+.photo-grade-champagne {
+  filter: sepia(0.24) contrast(1.08) saturate(0.88) brightness(0.97);
+}
+
+.photo-grade-burgundy {
+  filter: contrast(1.12) saturate(1.08) hue-rotate(-6deg) brightness(0.92);
+}
+
+/* Sound equalizer animation */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eq-bar 0.65s ease-in-out 0.2s infinite;
+}
+.animate-eq-3 {
+  animation: eq-bar 1.05s ease-in-out 0.35s infinite;
+}
+.animate-eq-4 {
+  animation: eq-bar 0.75s ease-in-out 0.1s infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
